@@ -29,3 +29,9 @@ Produzir uma prova de conceito de personagem humano 3D realista, com rigging e a
 ## Regra de trabalho
 
 Manter decisões, hipóteses, fontes, licenças e pendências documentadas. Não descartar requisitos do produto completo para simplificar a prova técnica. Construir em módulos integrados e testar continuamente.
+
+
+## Continuidade com ChatGPT Work
+
+- Script inicial de geração do personagem: [prototypes/blender/gerar_personagem_anatomico.py](prototypes/blender/gerar_personagem_anatomico.py)
+- Prompt completo para executar o Blender, gerar os assets 3D e depois retomar o aplicativo: [docs/00-gestao/PROMPT_HANDOFF_CHATGPT_WORK.md](docs/00-gestao/PROMPT_HANDOFF_CHATGPT_WORK.md)
