@@ -1,59 +1,38 @@
 # Roadmap e pendências
 
-## Prioridade imediata: prova visual realista
+## Etapa atual: personagem anatômico e supino em Blender/Three.js
 
-1. Retomar GIF e storyboard de supino aprovados.
-2. Encontrar modelo humano 3D realista com licença adequada.
-3. Verificar rigging existente ou viabilidade de rigging no Blender.
-4. Produzir animação de supino contínua e biomecanicamente revisável.
-5. Exportar GLB/glTF e exibir via Three.js.
-6. Testar em iPhone e desktop.
-7. Comparar com critérios de aprovação da direção visual.
+**Concluído tecnicamente nesta passagem:** Blender CLI instalado/executado; modelo anatômico CC0 encontrado e documentado; renders frontal/3⁄4 gerados; rig de 20 ossos e pesos normalizados criados; ciclo de cinco poses com IK e barra/equipamento exportados em GLB; visualizador Three.js substituído para carregar a malha real; validadores de pesos/poses/contato e estrutura GLB adicionados.
 
-Não iniciar produção ampla da biblioteca visual antes de validar essa prova.
+**Ainda não aprovado como resultado final:** revisar deformações e proporções da cena; comparar com os binários da referência aprovada quando estiverem disponíveis no checkout; executar o visualizador em navegador e em iPhone/Android reais; revisar biomecânica com profissional habilitado; medir performance em rede móvel. O alinhamento geométrico mão/barra está entre 1 e 3 mm nos cinco quadros-chave, mas não substitui a revisão visual/profissional. Manter esta etapa como bloqueio antes de lançar a biblioteca visual.
 
-## Próximas frentes do produto
+## Desenvolvimento do aplicativo completo
 
-- Atualizar benchmark dos concorrentes prioritários.
-- Auditar individualmente os 1.324 registros do dataset antes de importar.
-- Definir taxonomia e normalização de nomes em português brasileiro.
-- Definir modelo de dados de treinos, exercícios, séries, técnicas e histórico.
-- Especificar sincronização offline e resolução de conflitos.
-- Definir padrão de evidência científica e revisão de conteúdo.
-- Escrever design doc completo antes da implementação ampla.
-- Criar plano técnico detalhado após aprovação do design doc.
+Após aprovação do pipeline visual, seguir o plano técnico integral sem reduzir os requisitos:
+
+1. Confirmar as decisões em aberto no design doc e registrar no histórico.
+2. Criar base do produto web, API e PostgreSQL com CI, contratos e migrações.
+3. Implementar conta/perfil e catálogo de exercícios com fontes/licenças.
+4. Implementar planejamento manual/modelos/sugestões e técnicas avançadas.
+5. Implementar sessão offline-first, registro por série e recuperação.
+6. Implementar sync idempotente, conflitos, histórico, progresso e exportação.
+7. Integrar mídia/animação validada e conteúdo educacional rastreável.
+8. Implementar monitoramento e recomendações com limites/revisão definidos.
+9. Entregar expansão de treinadores com consentimento, permissões e trilha de alterações.
+10. Preparar publicação, segurança, privacidade, observabilidade e operação.
 
 ## Pendências de produto
 
-- Nome e identidade.
-- Monetização e planos.
-- Objetivos/modalidades da primeira versão utilizável.
-- Métricas e dados do perfil.
-- Regras e limites de recomendação automática.
-- Escopo de nutrição e monitoramento.
-- Requisitos do futuro módulo de treinador.
+Nome/identidade; monetização; objetivos/modalidades da primeira versão utilizável; perfil e dados opcionais; limites de recomendações; nutrição/monitoramento; critérios de dificuldade/evidência; revisores e cronograma do módulo treinador.
 
 ## Pendências técnicas
 
-- Modelo humano 3D com licença compatível.
-- Pipeline de rigging/animação.
-- Formato, tamanho e versionamento dos assets.
-- Cache e carregamento sob demanda em celular.
-- Testes em iPhone e Android.
-- Câmera, ângulos e destaque muscular.
+Implementação do app ainda não iniciada; decidir autenticação/hospedagem; definir protocolo final e migração da fila offline; validar em aparelhos reais; validar Three.js em tela pequena; cache e carregamento de mídia; versionamento/hash de assets; CI e ambientes; backups e restauração.
 
-## Pendências legais e conteúdo
+## Pendências legais e de conteúdo
 
-- Parecer jurídico sobre prescrição/orientação individualizada.
-- Definir profissional habilitado e responsabilidade técnica antes da comercialização.
-- Avaliar LGPD e dados relacionados à saúde/atividade física.
-- Verificar licenças de todos os datasets e assets.
+Revisão jurídica sobre prescrição/orientação individualizada, LGPD e dados de atividade física; responsável habilitado e responsabilidade técnica antes de comercializar; revisão científica e biomecânica; conferir licenças de cada dataset, texto, textura e asset.
 
 ## Riscos
 
-- Realismo pode consumir tempo e custo.
-- Animação bonita pode estar biomecanicamente errada.
-- Modelos gratuitos podem ter licença incompatível ou rig inadequado.
-- Cobertura pode ficar desigual se cada exercício exigir produção artesanal.
-- Escopo completo exige controle e documentação.
-- Recomendações individualizadas podem gerar risco regulatório.
+Realismo e animação podem exigir retrabalho; uma animação visualmente convincente pode estar biomecanicamente errada; a fonte de exercícios ainda não foi auditada individualmente; conflitos offline exigem política explícita; o escopo completo exige controle de integração e não pode ser substituído por protótipo isolado.

@@ -41,3 +41,12 @@ Data da consolidação: 08/12/2026.
 ## Decisões em aberto
 
 Nome/identidade, monetização, plano gratuito/pago, modalidades e objetivos da primeira versão utilizável, taxonomia final de exercícios, fonte definitiva de modelos/animações, variações de personagem, processo de revisão científica, modelo final de dados, responsabilidade técnica e parecer jurídico.
+
+## Atualização de execução — 09/12/2026
+
+- Blender 4.3.2 foi instalado e executado via CLI; render e GLB gerados.
+- Modelo anatômico detalhado sob CC0 1.0 incluído e documentado em `assets/character/SOURCE_AND_LICENSES.md`.
+- Rig próprio de 20 ossos, pesos normalizados, IK de mãos e cinco poses de supino exportados. Movimento é ilustrativo e ainda requer revisão profissional.
+- Render, pesos/poses e estrutura GLB passaram em validações locais. Visualizador Three.js carrega o GLB real; falta validação em iPhone/Android físicos.
+- Referências visuais aprovadas continuam registradas; os binários de mockup/GIF/storyboard não estavam no checkout desta execução.
+- Design doc e plano técnico completos adicionados; o app funcional ainda não foi iniciado.

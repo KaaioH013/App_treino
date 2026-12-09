@@ -1,25 +1,39 @@
-# Primeiro personagem anatômico no Blender
+# Pipeline do personagem anatômico
 
-Script: `gerar_personagem_anatomico.py`
+## Ambiente verificado
 
-## Como executar
+- Blender 4.3.2, execução em modo background por CLI.
+- Pipeline executado em Linux; a cena renderiza pelo Eevee Next.
+- A mensagem EGL de contexto gráfico não impediu os renders. Draco não está disponível nessa instalação; o GLB é exportado sem compressão Draco.
 
-Com Blender instalado e disponível no PATH:
+## Gerar novamente
+
+Na raiz do repositório:
 
 ```bash
 blender -b -t 4 --python prototypes/blender/gerar_personagem_anatomico.py
 ```
 
-O script cria e salva:
-- `personagem_anatomico_v01.blend`
-- `personagem_anatomico_v01.png`
+O script lê `assets/character/source/human-muscle-figure-cc0.glb` e recria:
 
-O script usa a API Python do Blender, materiais PBR, volumes anatômicos suaves, iluminação de estúdio e câmera 3/4.
+- `assets/character/personagem_supino_v01.blend` — cena editável, esqueleto, IK e animação.
+- `assets/character/personagem_supino_v01.glb` — personagem, equipamento, skin e animações.
+- `assets/character/anatomia_frontal.png` e `anatomia_3-4.png` — inspeção estática.
+- `assets/character/supino_preview.png` — quadro inicial da cena de supino.
+- `assets/character/texture_*.jpg` — variantes prata, vermelho e laranja.
 
-## Estado de validação
+Validar pesos, esqueleto, quadros principais e bounds do personagem:
 
-**Ainda não executado nem renderizado.** O ambiente usado para preparar o script não tem Blender instalado e não conseguiu acessar a internet para instalá-lo. Portanto, o arquivo é um primeiro gerador preparado, não um resultado validado.
+```bash
+blender -b assets/character/personagem_supino_v01.blend --python prototypes/blender/validar_personagem.py
+```
 
-## Objetivo desta versão
+Validar a estrutura glTF/GLB:
 
-Validar silhueta, proporções, volumes musculares e materiais de um personagem anatômico cinza, com peitoral vermelho e músculos secundários em laranja. Não inclui rigging nem animação nesta versão. A próxima etapa, após conferir o render, é corrigir a anatomia e preparar um rig.
+```bash
+python prototypes/blender/validar_glb.py assets/character/personagem_supino_v01.glb
+```
+
+## Estado e limites
+
+Render estático, rig, pesos de até quatro influências normalizados, IK, animação de cinco poses, exportação GLB, estrutura glTF e alinhamento geométrico mão/barra passaram nos validadores incluídos. O modelo original é uma malha anatômica detalhada, estática e sem esqueleto; o rig, os pesos e a pose de supino são novos e aproximados. O resultado é protótipo visual, não validação de movimento, prescrição ou orientação técnica. Ainda faltam revisão de profissional habilitado, avaliação em aparelhos móveis reais e otimização final para rede móvel.

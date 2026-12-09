@@ -48,3 +48,9 @@ Reprovado: boneco procedural Three.js composto por esferas, cilindros e cápsula
 ## Ressalva
 
 O GIF aprovado é referência estética, não prova de biomecânica correta. Foi gerado a partir de quadros e não é um modelo de movimento validado cientificamente.
+
+## Execução técnica iniciada em 09/12/2026
+
+Blender 4.3.2 gerou malha anatômica detalhada, rig próprio com 20 ossos, pesos normalizados, materiais prata/vermelho/laranja e IK de mãos. A animação exportada percorre início, descida, base, retorno e início; o GLB tem 1 skin e 6 clips. A malha estática atende à exigência de não usar boneco palito/geométrico.
+
+A malha das mãos e a barra são alinhadas a 1–3 mm nos cinco quadros-chave por validação geométrica, e o render da posição inferior mostra o contato. A animação continua sendo uma aproximação visual, com deformações e cena que precisam de revisão humana. As zonas de cor são máscaras artísticas sobre uma malha única. Continuar refinamento de marcos anatômicos, pesos, orientação da mão/barra, composição e câmera; só avançar após inspeção da animação, teste em dispositivos e revisão biomecânica profissional.
