@@ -50,3 +50,13 @@ Nome/identidade, monetização, plano gratuito/pago, modalidades e objetivos da 
 - Render, pesos/poses e estrutura GLB passaram em validações locais. Visualizador Three.js carrega o GLB real; falta validação em iPhone/Android físicos.
 - Referências visuais aprovadas continuam registradas; os binários de mockup/GIF/storyboard não estavam no checkout desta execução.
 - Design doc e plano técnico completos adicionados; o app funcional ainda não foi iniciado.
+
+## Atualização de execução — 09/12/2026, etapa web/API
+
+- Criada a base Next.js 16 + React + TypeScript com layout responsivo e sessão de supino registrável localmente, incluindo carga, repetições, RIR, conclusão e indicador de fila offline.
+- IndexedDB usa transações para persistir sessão/séries e outbox. Testes verificam persistência, operação enfileirada e bloqueio de série após concluir; o primeiro teste revelou que as requisições IndexedDB precisavam ser desembrulhadas corretamente e a falha foi corrigida.
+- O visualizador Three.js carrega o GLB via rota Next.js. Build de produção e smoke HTTP retornaram a página e o GLB real (3.234.276 bytes, MIME `model/gltf-binary`). Ainda falta inspeção visual em navegador de usuário e aparelho físico.
+- Criada API FastAPI inicial, migração PostgreSQL e contratos básicos de catálogo e sync. Testes de API passaram sem banco configurado; push/pull com PostgreSQL real ainda não foi exercitado.
+- `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` e `pytest -q`: aprovados (2 testes web e 2 testes API). Build serviu página e GLB no smoke HTTP.
+- A autenticação não foi definida nem conectada; endpoints de dados exigem configuração de desenvolvimento e não estão liberados para produção. Sincronização ainda não está conectada à outbox do navegador.
+- Escopo preservado. Planejamento de treinos, exercícios com busca/detalhe, histórico e progressão, educação/monitoramento, perfil, login real, sincronização robusta, CI, segurança, LGPD e fluxo de treinador seguem no roadmap.

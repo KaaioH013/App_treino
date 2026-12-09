@@ -1,21 +1,29 @@
 # Roadmap e pendências
 
-## Etapa atual: personagem anatômico e supino em Blender/Three.js
+## Etapa atual: aplicativo integrado e validação do personagem
 
 **Concluído tecnicamente nesta passagem:** Blender CLI instalado/executado; modelo anatômico CC0 encontrado e documentado; renders frontal/3⁄4 gerados; rig de 20 ossos e pesos normalizados criados; ciclo de cinco poses com IK e barra/equipamento exportados em GLB; visualizador Three.js substituído para carregar a malha real; validadores de pesos/poses/contato e estrutura GLB adicionados.
 
 **Ainda não aprovado como resultado final:** revisar deformações e proporções da cena; comparar com os binários da referência aprovada quando estiverem disponíveis no checkout; executar o visualizador em navegador e em iPhone/Android reais; revisar biomecânica com profissional habilitado; medir performance em rede móvel. O alinhamento geométrico mão/barra está entre 1 e 3 mm nos cinco quadros-chave, mas não substitui a revisão visual/profissional. Manter esta etapa como bloqueio antes de lançar a biblioteca visual.
+
+## Progresso da fundação web/API — 09/12/2026
+
+**Implementado:** scaffold Next.js/TypeScript responsivo; dashboard inicial; sessão de supino offline com séries, carga, reps, RIR e conclusão; armazenamento IndexedDB e outbox; visualizador Three.js servindo o GLB; API FastAPI inicial; migração SQL; endpoints de health/catalog/sync; testes básicos e comandos de qualidade.
+
+**Verificado:** lint, typecheck, dois testes da camada IndexedDB, build Next de produção, dois testes FastAPI e smoke HTTP da página/GLB. Testes de banco/sync real não executados porque não há instância PostgreSQL configurada.
+
+**Limite da etapa:** outbox não sincroniza ainda com o servidor; autenticação real não existe; demais áreas aparecem como pendentes e continuam no escopo. O app não está pronto para produção.
 
 ## Desenvolvimento do aplicativo completo
 
 Após aprovação do pipeline visual, seguir o plano técnico integral sem reduzir os requisitos:
 
 1. Confirmar as decisões em aberto no design doc e registrar no histórico.
-2. Criar base do produto web, API e PostgreSQL com CI, contratos e migrações.
-3. Implementar conta/perfil e catálogo de exercícios com fontes/licenças.
+2. Completar base do produto web, API e PostgreSQL com CI, contratos e migrações.
+3. Implementar conta/perfil e catálogo navegável de exercícios com fontes/licenças.
 4. Implementar planejamento manual/modelos/sugestões e técnicas avançadas.
-5. Implementar sessão offline-first, registro por série e recuperação.
-6. Implementar sync idempotente, conflitos, histórico, progresso e exportação.
+5. Completar sessão offline-first, registro por série e recuperação.
+6. Conectar sync idempotente, conflitos, histórico, progresso e exportação.
 7. Integrar mídia/animação validada e conteúdo educacional rastreável.
 8. Implementar monitoramento e recomendações com limites/revisão definidos.
 9. Entregar expansão de treinadores com consentimento, permissões e trilha de alterações.
@@ -27,7 +35,7 @@ Nome/identidade; monetização; objetivos/modalidades da primeira versão utiliz
 
 ## Pendências técnicas
 
-Implementação do app ainda não iniciada; decidir autenticação/hospedagem; definir protocolo final e migração da fila offline; validar em aparelhos reais; validar Three.js em tela pequena; cache e carregamento de mídia; versionamento/hash de assets; CI e ambientes; backups e restauração.
+Autenticação e hospedagem; sincronização real da fila e reconciliação de conflitos; decisões de versão do protocolo e migração local; catálogo/planner/perfil/histórico; teste de PostgreSQL e integração; validar em aparelhos reais e Three.js em tela pequena; cache e carregamento de mídia; versionamento/hash de assets; CI e ambientes; backups e restauração.
 
 ## Pendências legais e de conteúdo
 
